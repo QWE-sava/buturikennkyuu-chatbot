@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>🤖 早稲田中 部活推薦AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* スタイリングの簡略化 */
+        body { font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        h1 { border-bottom: 2px solid #0056b3; padding-bottom: 10px; color: #0056b3; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input[type="text"], textarea { 
+            width: 100%; 
+            padding: 10px; 
+            margin-top: 5px; 
+            border: 1px solid #ccc; 
+            box-sizing: border-box; 
+        }
+        textarea { height: 100px; resize: vertical; }
+        button { 
+            margin-top: 25px; 
+            padding: 12px 25px; 
+            background-color: #0056b3; 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+            font-size: 1.1em;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        button:hover { background-color: #004085; }
+        #loading { color: #cc6600; margin-top: 15px; font-weight: bold; display: none; }
+        #result { 
+            border: 1px solid #0056b3; 
+            background-color: #f0f8ff;
+            padding: 20px; 
+            margin-top: 30px; 
+            border-radius: 8px;
+            white-space: pre-wrap; /* 改行を保持して表示 */
+        }
+    </style>
+</head>
+<body>
+    <h1>🤖 部活おすすめAI診断 (新入生向け)</h1>
+
+    <form id="recommendation-form">
+        <label for="interest">✨ 興味のある分野</label>
+        <input type="text" id="interest" name="interest" placeholder="例：プログラミング、科学、ロボット、運動、美術">
+
+        <label for="ambition">🔥 部活への意気込み（最も重要な項目です！）</label>
+        <textarea id="ambition" name="ambition" placeholder="例：自分で何かを作ってみたい、新しい技術に挑戦したい、チームで頑張りたい、とにかく熱中したい！"></textarea>
+
+        <button type="submit" id="submit-button">AIに相談する！</button>
+    </form>
+
+    <div id="loading">...AIがおすすめを考えています。少し時間がかかります...</div>
+
+    <div id="result">
+        </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
